@@ -1,0 +1,52 @@
+<div class="game-wrapper">
+  <div class="toast-container" *ngIf="showMessage">
+    <div class="toast-msg">{{ state.message }}</div>
+  </div>
+
+  <div class="game-info d-flex justify-content-center align-items-center gap-3 mb-2">
+    <span class="badge partida-badge">PARTIDA #{{ state.gameNumber }}</span>
+    <span class="badge total-badge">{{ wordleService.getTotalWords() }} palabras</span>
+  </div>
+
+  <div class="board-container">
+    <div class="board">
+      <div
+        *ngFor="let row of state.board; let ri = index; trackBy: trackRow"
+        class="board-row"
+        [class.shake]="ri === bounceRow && !state.won"
+      >
+        <div
+          *ngFor="let cell of row; let ci = index; trackBy: trackCol"
+          [class]="getCellClass(cell, ri, ci)"
+          [attr.data-letter]="cell.letter"
+        >
+          {{ cell.letter }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="keyboard-container">
+    <div *ngFor="let row of KEYBOARD_ROWS; let ri = index" class="kb-row">
+      <button
+        *ngFor="let key of row; trackBy: trackKey"
+        [class]="getKeyClass(key)"
+        (click)="onKey(key)"
+        [id]="'key-' + key"
+      >
+        {{ key }}
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="state.gameOver" class="game-over-panel text-center mt-3">
+    <div class="secret-reveal mb-2">
+      <span *ngFor="let letter of state.secretWord.split('')" class="secret-letter">{{
+        letter
+      }}</span>
+    </div>
+    <button class="btn btn-neon btn-lg" (click)="newGame()" id="btn-new-game">
+      <i class="bi bi-arrow-clockwise me-2"></i>Nueva Partida
+    </button>
+  </div>
+</div>

@@ -1,1 +1,173 @@
-/* You can add global styles to this file, and also import other style files */
+@use 'bootstrap/scss/bootstrap';
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@400;600;700;900&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css');
+
+:root {
+  --cyber-bg-deep: #010818;
+  --cyber-bg-mid: #030f28;
+  --cyber-bg-surface: #061830;
+  --cyber-neon-blue: #00e6ff;
+  --cyber-neon-purple: #7b2fff;
+  --cyber-neon-pink: #ff2fff;
+  --cyber-neon-green: #00ff87;
+  --cyber-neon-yellow: #ffdf00;
+  --cyber-text-primary: #e0f7ff;
+  --cyber-text-muted: #5a8aaa;
+  --cyber-border: rgba(0, 230, 255, 0.2);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Exo 2', sans-serif;
+  background-color: var(--cyber-bg-deep);
+  color: var(--cyber-text-primary);
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(0, 100, 200, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(123, 47, 255, 0.06) 0%, transparent 50%),
+    linear-gradient(180deg, rgba(0, 230, 255, 0.02) 0%, transparent 100%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(0, 230, 255, 0.015) 3px,
+      rgba(0, 230, 255, 0.015) 4px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+#app-root-container {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+.navbar-cyber {
+  background: rgba(3, 15, 40, 0.95) !important;
+  border-bottom: 1px solid rgba(0, 230, 255, 0.25);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 2px 30px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(0, 230, 255, 0.1);
+}
+
+.navbar-brand-cyber {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.5rem;
+  color: var(--cyber-neon-blue) !important;
+  text-decoration: none;
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px rgba(0, 230, 255, 0.7), 0 0 30px rgba(0, 230, 255, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: text-shadow 0.3s;
+
+  &:hover {
+    text-shadow: 0 0 20px rgba(0, 230, 255, 1), 0 0 40px rgba(0, 230, 255, 0.5);
+  }
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--cyber-neon-blue);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  box-shadow: 0 0 12px rgba(0, 230, 255, 0.5), inset 0 0 8px rgba(0, 230, 255, 0.1);
+  animation: pulse-border 3s ease-in-out infinite;
+}
+
+.nav-link-cyber {
+  color: var(--cyber-text-muted) !important;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.2s, text-shadow 0.2s;
+  padding: 0.5rem 1rem !important;
+
+  &:hover, &.active {
+    color: var(--cyber-neon-blue) !important;
+    text-shadow: 0 0 8px rgba(0, 230, 255, 0.6);
+  }
+}
+
+.navbar-toggler-cyber {
+  border: 1px solid var(--cyber-border) !important;
+  color: var(--cyber-neon-blue) !important;
+}
+
+.game-subtitle {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  color: var(--cyber-neon-purple);
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.page-header {
+  text-align: center;
+  padding: 2rem 1rem 0.5rem;
+
+  h1 {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    color: var(--cyber-neon-blue);
+    text-shadow:
+      0 0 10px rgba(0, 230, 255, 0.8),
+      0 0 30px rgba(0, 230, 255, 0.4),
+      0 0 60px rgba(0, 230, 255, 0.15);
+    letter-spacing: 6px;
+    margin-bottom: 0.25rem;
+  }
+
+  p {
+    font-family: 'Rajdhani', sans-serif;
+    color: var(--cyber-text-muted);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+  }
+}
+
+.neon-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyber-neon-blue), var(--cyber-neon-purple), transparent);
+  margin: 0.75rem auto;
+  width: 60%;
+  box-shadow: 0 0 10px rgba(0, 230, 255, 0.5);
+}
+
+@keyframes pulse-border {
+  0%, 100% { box-shadow: 0 0 12px rgba(0, 230, 255, 0.5), inset 0 0 8px rgba(0, 230, 255, 0.1); }
+  50% { box-shadow: 0 0 20px rgba(0, 230, 255, 0.8), inset 0 0 12px rgba(0, 230, 255, 0.2); }
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cyber-bg-deep); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--cyber-neon-blue), var(--cyber-neon-purple));
+  border-radius: 3px;
+}

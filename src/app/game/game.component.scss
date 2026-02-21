@@ -1,0 +1,297 @@
+.game-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0.5rem 2rem;
+  min-height: calc(100vh - 70px);
+  position: relative;
+}
+
+.toast-container {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  animation: fadeInDown 0.3s ease;
+}
+
+.toast-msg {
+  background: rgba(0, 230, 255, 0.15);
+  border: 1px solid #00e6ff;
+  color: #00e6ff;
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(0, 230, 255, 0.4);
+  white-space: nowrap;
+}
+
+.partida-badge {
+  background: rgba(0, 230, 255, 0.1);
+  border: 1px solid #00e6ff;
+  color: #00e6ff;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  padding: 0.4rem 0.8rem;
+}
+
+.total-badge {
+  background: rgba(100, 50, 200, 0.15);
+  border: 1px solid #7b2fff;
+  color: #b57bff;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  padding: 0.4rem 0.8rem;
+}
+
+.board-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.board-row {
+  display: flex;
+  gap: 6px;
+}
+
+.wordle-cell {
+  width: 62px;
+  height: 62px;
+  border: 2px solid rgba(0, 230, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #e0f7ff;
+  border-radius: 4px;
+  transition: border-color 0.1s;
+  background: rgba(2, 10, 30, 0.7);
+  position: relative;
+  cursor: default;
+  user-select: none;
+}
+
+.wordle-cell.tbd {
+  border-color: rgba(0, 230, 255, 0.7);
+  box-shadow: 0 0 8px rgba(0, 230, 255, 0.3), inset 0 0 8px rgba(0, 230, 255, 0.05);
+  animation: pop 0.1s ease;
+}
+
+.wordle-cell.state-correct {
+  background: linear-gradient(135deg, #00ff87, #00c760);
+  border-color: #00ff87;
+  box-shadow: 0 0 18px rgba(0, 255, 135, 0.6);
+  color: #001a0d;
+}
+
+.wordle-cell.state-present {
+  background: linear-gradient(135deg, #ffdf00, #e6a800);
+  border-color: #ffdf00;
+  box-shadow: 0 0 18px rgba(255, 220, 0, 0.6);
+  color: #1a1400;
+}
+
+.wordle-cell.state-absent {
+  background: rgba(30, 40, 60, 0.9);
+  border-color: rgba(50, 60, 90, 0.8);
+  color: rgba(180, 200, 220, 0.5);
+}
+
+@for $i from 0 through 4 {
+  .flip-col-#{$i} {
+    animation: flip 0.5s ease #{$i * 0.15s} both;
+  }
+  .bounce-col-#{$i} {
+    animation: bounce 1s ease #{$i * 0.1s} both;
+  }
+}
+
+.shake {
+  animation: shake 0.5s ease !important;
+}
+
+.keyboard-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0.5rem;
+}
+
+.kb-row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.kb-key {
+  height: 56px;
+  min-width: 42px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 4px;
+  background: rgba(10, 25, 60, 0.9);
+  border: 1px solid rgba(0, 230, 255, 0.15);
+  color: #c8e8ff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+  user-select: none;
+  letter-spacing: 0.5px;
+
+  &:hover {
+    background: rgba(0, 230, 255, 0.1);
+    box-shadow: 0 0 10px rgba(0, 230, 255, 0.25);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+.kb-enter {
+  min-width: 64px;
+  font-size: 0.7rem;
+  background: rgba(0, 180, 255, 0.12);
+  border-color: rgba(0, 230, 255, 0.4);
+  color: #00e6ff;
+}
+
+.kb-back {
+  min-width: 52px;
+  font-size: 1.1rem;
+  color: #ff6b6b;
+  border-color: rgba(255, 100, 100, 0.3);
+}
+
+.kb-correct {
+  background: linear-gradient(135deg, #00c760, #009940);
+  border-color: #00ff87;
+  color: #001a0d;
+  box-shadow: 0 0 10px rgba(0, 255, 135, 0.4);
+}
+
+.kb-present {
+  background: linear-gradient(135deg, #e6a800, #c48c00);
+  border-color: #ffdf00;
+  color: #1a1000;
+  box-shadow: 0 0 10px rgba(255, 220, 0, 0.4);
+}
+
+.kb-absent {
+  background: rgba(20, 30, 50, 0.95);
+  border-color: rgba(40, 55, 80, 0.6);
+  color: rgba(100, 130, 160, 0.5);
+}
+
+.game-over-panel {
+  animation: fadeInUp 0.5s ease;
+}
+
+.secret-reveal {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.secret-letter {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, rgba(0, 230, 255, 0.15), rgba(100, 50, 200, 0.15));
+  border: 1px solid #00e6ff;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #00e6ff;
+  box-shadow: 0 0 12px rgba(0, 230, 255, 0.3);
+}
+
+.btn-neon {
+  background: transparent;
+  border: 2px solid #00e6ff;
+  color: #00e6ff;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 0.65rem 2rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  box-shadow: 0 0 15px rgba(0, 230, 255, 0.3), inset 0 0 15px rgba(0, 230, 255, 0.05);
+
+  &:hover {
+    background: rgba(0, 230, 255, 0.15);
+    box-shadow: 0 0 30px rgba(0, 230, 255, 0.6), inset 0 0 20px rgba(0, 230, 255, 0.1);
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes flip {
+  0% { transform: rotateX(0deg); }
+  50% { transform: rotateX(-90deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  20% { transform: translateY(-30px); }
+  40% { transform: translateY(-15px); }
+  60% { transform: translateY(-8px); }
+  80% { transform: translateY(-3px); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translate(-50%, -20px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .wordle-cell {
+    width: 52px;
+    height: 52px;
+    font-size: 1.6rem;
+  }
+  .kb-key {
+    height: 48px;
+    min-width: 34px;
+    font-size: 0.78rem;
+  }
+}

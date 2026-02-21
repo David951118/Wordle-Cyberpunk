@@ -1,0 +1,49 @@
+<div class="container how-wrapper">
+  <div class="row align-items-center justify-content-center">
+    <div class="col-12 col-md-10 col-lg-8">
+      <div class="cyber-card p-4 p-md-5 my-4">
+        <h2 class="mb-4 d-flex align-items-center">
+          <i class="bi bi-info-circle-fill me-3 neon-text"></i> CÓMO JUGAR
+        </h2>
+        <div class="neon-divider mx-0 mb-4 w-100"></div>
+
+        <p class="mb-3 lead">Adivina la palabra oculta en 6 intentos.</p>
+        <ul class="list-unstyled mb-5">
+          <li class="mb-2">
+            <i class="bi bi-check2-square text-success me-2"></i> Cada intento debe ser una palabra
+            válida de 5 letras.
+          </li>
+          <li class="mb-2">
+            <i class="bi bi-enter me-2 text-info"></i> Pulsa el botón "ENTER" para enviar tu
+            intento.
+          </li>
+          <li>
+            <i class="bi bi-palette text-warning me-2"></i> Después de cada intento el color de las
+            letras cambiará para mostrar qué tan cerca estás de acertar.
+          </li>
+        </ul>
+
+        <h4 class="mb-4">Ejemplos</h4>
+
+        <div class="example-block mb-4" *ngFor="let ex of examples">
+          <div class="d-flex mb-2 gap-2">
+            <div
+              *ngFor="let letter of ex.word.split(''); let i = index"
+              class="example-cell"
+              [ngClass]="'state-' + ex.states[i]"
+            >
+              {{ letter }}
+            </div>
+          </div>
+          <p class="explanation" [innerHTML]="ex.explanation"></p>
+        </div>
+
+        <div class="text-center mt-5">
+          <a routerLink="/game/1" class="btn btn-neon btn-lg">
+            <i class="bi bi-play-fill me-2"></i>JUGAR AHORA
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
